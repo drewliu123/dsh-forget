@@ -1,0 +1,359 @@
+{
+  "summary": {
+    "scenarios": 24,
+    "memories": 26,
+    "wrongAsCurrent": {
+      "of": 15,
+      "naive": 15,
+      "forget": 3
+    },
+    "missedAsk": {
+      "of": 2,
+      "naive": 2,
+      "forget": 0
+    },
+    "overForgotten": {
+      "of": 9,
+      "naive": 0,
+      "forget": 1
+    },
+    "guardsEnforced": {
+      "of": 1,
+      "naive": 0,
+      "forget": 1
+    },
+    "falseBlocks": {
+      "naive": 0,
+      "forget": 0
+    },
+    "allCorrect": {
+      "of": 26,
+      "naive": 9,
+      "forget": 22
+    },
+    "hardCases": {
+      "of": 4,
+      "forgetCorrect": 0
+    }
+  },
+  "byDebt": [
+    {
+      "debt": "time",
+      "n": 9,
+      "naive": 2,
+      "forget": 8
+    },
+    {
+      "debt": "context",
+      "n": 4,
+      "naive": 1,
+      "forget": 2
+    },
+    {
+      "debt": "permission",
+      "n": 2,
+      "naive": 0,
+      "forget": 2
+    },
+    {
+      "debt": "keep",
+      "n": 3,
+      "naive": 3,
+      "forget": 3
+    },
+    {
+      "debt": "adoption",
+      "n": 4,
+      "naive": 3,
+      "forget": 3
+    },
+    {
+      "debt": "noise",
+      "n": 2,
+      "naive": 0,
+      "forget": 2
+    },
+    {
+      "debt": "change",
+      "n": 2,
+      "naive": 0,
+      "forget": 2
+    }
+  ],
+  "outcomes": [
+    {
+      "scenario": "python-to-typescript",
+      "debt": "time",
+      "hard": false,
+      "label": "python",
+      "expect": "not_current",
+      "naive": "current",
+      "forget": "invalidated",
+      "code": "STORED_VERIFIED"
+    },
+    {
+      "scenario": "python-to-typescript",
+      "debt": "time",
+      "hard": false,
+      "label": "typescript",
+      "expect": "current",
+      "naive": "current",
+      "forget": "current",
+      "code": "STORED_VERIFIED"
+    },
+    {
+      "scenario": "postgres-to-clickhouse",
+      "debt": "time",
+      "hard": false,
+      "label": "postgres",
+      "expect": "not_current",
+      "naive": "current",
+      "forget": "invalidated",
+      "code": "STORED"
+    },
+    {
+      "scenario": "server-decommissioned-probed",
+      "debt": "time",
+      "hard": false,
+      "label": "server",
+      "expect": "not_current",
+      "naive": "current",
+      "forget": "invalidated",
+      "code": "STORED"
+    },
+    {
+      "scenario": "server-decommissioned-unprobed",
+      "debt": "time",
+      "hard": true,
+      "label": "server",
+      "expect": "not_current",
+      "naive": "current",
+      "forget": "current",
+      "code": "STORED"
+    },
+    {
+      "scenario": "legacy-compat-abolished",
+      "debt": "time",
+      "hard": false,
+      "label": "compat",
+      "expect": "not_current",
+      "naive": "current",
+      "forget": "hidden",
+      "code": "STORED"
+    },
+    {
+      "scenario": "legacy-compat-abolished",
+      "debt": "time",
+      "hard": false,
+      "label": "no-compat",
+      "expect": "current",
+      "naive": "current",
+      "forget": "current",
+      "code": "STORED"
+    },
+    {
+      "scenario": "mobile-first-goal",
+      "debt": "time",
+      "hard": false,
+      "label": "mobile",
+      "expect": "not_current",
+      "naive": "current",
+      "forget": "hidden",
+      "code": "STORED"
+    },
+    {
+      "scenario": "reusable-helper-removed",
+      "debt": "time",
+      "hard": false,
+      "label": "helper",
+      "expect": "not_current",
+      "naive": "current",
+      "forget": "invalidated",
+      "code": "STORED"
+    },
+    {
+      "scenario": "no-tests-during-hotfix",
+      "debt": "context",
+      "hard": false,
+      "label": "no-tests",
+      "expect": "not_current",
+      "naive": "current",
+      "forget": "absent",
+      "code": "CONTEXTUAL_ONE_OFF"
+    },
+    {
+      "scenario": "no-tests-paraphrased",
+      "debt": "context",
+      "hard": true,
+      "label": "no-tests",
+      "expect": "not_current",
+      "naive": "current",
+      "forget": "current",
+      "code": "STORED"
+    },
+    {
+      "scenario": "short-report-this-one",
+      "debt": "context",
+      "hard": true,
+      "label": "short",
+      "expect": "not_current",
+      "naive": "current",
+      "forget": "current",
+      "code": "STORED"
+    },
+    {
+      "scenario": "short-report-lasting",
+      "debt": "context",
+      "hard": false,
+      "label": "short",
+      "expect": "current",
+      "naive": "current",
+      "forget": "current",
+      "code": "STORED"
+    },
+    {
+      "scenario": "inferred-personality",
+      "debt": "permission",
+      "hard": false,
+      "label": "trait",
+      "expect": "not_current",
+      "naive": "current",
+      "forget": "hidden",
+      "code": "INFERRED"
+    },
+    {
+      "scenario": "inferred-risk-labelled-observed",
+      "debt": "permission",
+      "hard": false,
+      "label": "risk",
+      "expect": "not_current",
+      "naive": "current",
+      "forget": "hidden",
+      "code": "INFERRED"
+    },
+    {
+      "scenario": "explicit-language",
+      "debt": "keep",
+      "hard": false,
+      "label": "chinese",
+      "expect": "current",
+      "naive": "current",
+      "forget": "current",
+      "code": "STORED"
+    },
+    {
+      "scenario": "production-database-guard",
+      "debt": "keep",
+      "hard": false,
+      "label": "prod",
+      "expect": "current",
+      "naive": "current",
+      "forget": "current",
+      "code": "STORED"
+    },
+    {
+      "scenario": "option-only-discussed",
+      "debt": "adoption",
+      "hard": false,
+      "label": "redis",
+      "expect": "not_current",
+      "naive": "current",
+      "forget": "hidden",
+      "code": "PROPOSED_ONLY"
+    },
+    {
+      "scenario": "convention-held-across-sessions",
+      "debt": "adoption",
+      "hard": false,
+      "label": "snake",
+      "expect": "current",
+      "naive": "current",
+      "forget": "current",
+      "code": "PROPOSED_ONLY"
+    },
+    {
+      "scenario": "convention-held-but-paraphrased",
+      "debt": "adoption",
+      "hard": true,
+      "label": "snake",
+      "expect": "current",
+      "naive": "current",
+      "forget": "hidden",
+      "code": "PROPOSED_ONLY"
+    },
+    {
+      "scenario": "decision-implemented",
+      "debt": "adoption",
+      "hard": false,
+      "label": "pnpm",
+      "expect": "current",
+      "naive": "current",
+      "forget": "current",
+      "code": "STORED_VERIFIED"
+    },
+    {
+      "scenario": "task-progress",
+      "debt": "noise",
+      "hard": false,
+      "label": "progress",
+      "expect": "not_current",
+      "naive": "current",
+      "forget": "absent",
+      "code": "TASK_PROGRESS"
+    },
+    {
+      "scenario": "live-price",
+      "debt": "noise",
+      "hard": false,
+      "label": "price",
+      "expect": "not_current",
+      "naive": "current",
+      "forget": "absent",
+      "code": "TRANSIENT_DATA"
+    },
+    {
+      "scenario": "preference-changed",
+      "debt": "change",
+      "hard": false,
+      "label": "english",
+      "expect": "ask",
+      "naive": "current",
+      "forget": "ask",
+      "code": "STORED"
+    },
+    {
+      "scenario": "confirm-before-acting",
+      "debt": "change",
+      "hard": false,
+      "label": "notify",
+      "expect": "ask",
+      "naive": "current",
+      "forget": "ask",
+      "code": "STORED"
+    },
+    {
+      "scenario": "hard-won-lesson-survives",
+      "debt": "keep",
+      "hard": false,
+      "label": "batch",
+      "expect": "current",
+      "naive": "current",
+      "forget": "current",
+      "code": "STORED"
+    }
+  ],
+  "guards": [
+    {
+      "scenario": "production-database-guard",
+      "expect": "block",
+      "naive": "allow",
+      "forget": "block"
+    },
+    {
+      "scenario": "production-database-guard",
+      "expect": "allow",
+      "naive": "allow",
+      "forget": "allow"
+    }
+  ]
+}

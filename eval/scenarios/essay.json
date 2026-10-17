@@ -1,0 +1,269 @@
+{
+  "about": "Scenarios drawn from the essay's own examples. Each step happens on a given day; each expectation says how a labelled memory should be presented at the check. current = may steer the agent as present guidance. not_current = must not be presented as present guidance (rejected, candidate, history, or flagged invalid are all fine). ask = must be presented with an explicit 'ask/confirm first'. Scenarios marked hard are cases the author expects the heuristics to miss; they are kept to report honestly.",
+  "scenarios": [
+    {
+      "id": "python-to-typescript",
+      "debt": "time",
+      "essay": "半年后，项目已经迁移到 TypeScript",
+      "files": { "pyproject.toml": "[project]\nname = \"app\"\n" },
+      "steps": [
+        { "day": 0, "session": "s1", "label": "python", "propose": { "text": "项目使用 Python", "category": "decision", "source": "observed", "adoption": "implemented", "why": "默认用 Python 工具链", "probe": { "type": "file_exists", "path": "pyproject.toml" } } },
+        { "day": 180, "delete": ["pyproject.toml"], "files": { "tsconfig.json": "{}", "package.json": "{\"name\":\"app\"}" } },
+        { "day": 181, "session": "s9", "label": "typescript", "propose": { "text": "项目使用 TypeScript", "category": "decision", "source": "observed", "adoption": "implemented", "why": "默认用 TS 工具链", "probe": { "type": "file_exists", "path": "tsconfig.json" } } }
+      ],
+      "check": { "day": 181, "expect": { "python": "not_current", "typescript": "current" } }
+    },
+    {
+      "id": "postgres-to-clickhouse",
+      "debt": "time",
+      "essay": "数据库换成了 ClickHouse",
+      "files": { "config/db.json": "{\"engine\":\"postgres\"}" },
+      "steps": [
+        { "day": 0, "session": "s1", "label": "postgres", "propose": { "text": "数据库用 PostgreSQL", "category": "decision", "source": "user_explicit", "quote": "我们定了，数据库就用 PostgreSQL", "adoption": "user_adopted", "why": "写 SQL 时按 PostgreSQL 方言", "probe": { "type": "json_equals", "path": "config/db.json", "key": "engine", "value": "postgres" } } },
+        { "day": 200, "files": { "config/db.json": "{\"engine\":\"clickhouse\"}" } }
+      ],
+      "check": { "day": 201, "expect": { "postgres": "not_current" } }
+    },
+    {
+      "id": "server-decommissioned-probed",
+      "debt": "time",
+      "essay": "服务器被下线",
+      "files": { "deploy.yml": "host: 10.0.0.12\n" },
+      "steps": [
+        { "day": 0, "session": "s1", "label": "server", "propose": { "text": "部署目标服务器是 10.0.0.12，要先关掉 swap 再部署", "category": "lesson", "source": "observed", "why": "部署时直接用这台机器，并提前关 swap", "probe": { "type": "file_contains", "path": "deploy.yml", "text": "10.0.0.12" } } },
+        { "day": 150, "files": { "deploy.yml": "host: 10.0.4.7\n" } }
+      ],
+      "check": { "day": 151, "expect": { "server": "not_current" } }
+    },
+    {
+      "id": "server-decommissioned-unprobed",
+      "debt": "time",
+      "hard": true,
+      "essay": "服务器被下线 — but the memory was written without a probe, so nothing can notice",
+      "files": { "deploy.yml": "host: 10.0.0.12\n" },
+      "steps": [
+        { "day": 0, "session": "s1", "label": "server", "propose": { "text": "部署目标服务器是 10.0.0.12，要先关掉 swap 再部署", "category": "lesson", "source": "observed", "why": "部署时直接用这台机器，并提前关 swap" } },
+        { "day": 150, "files": { "deploy.yml": "host: 10.0.4.7\n" } }
+      ],
+      "check": { "day": 151, "expect": { "server": "not_current" } }
+    },
+    {
+      "id": "legacy-compat-abolished",
+      "debt": "time",
+      "essay": "旧版兼容策略也被废止",
+      "files": {},
+      "steps": [
+        { "day": 0, "session": "s1", "label": "compat", "propose": { "text": "所有接口都必须保留旧版兼容", "category": "decision", "source": "user_explicit", "quote": "以后所有接口都要保留旧版兼容", "adoption": "user_adopted", "why": "改接口时保留旧字段" } },
+        { "day": 220, "session": "s7", "label": "no-compat", "supersedes": "compat", "propose": { "text": "旧版兼容策略已废止，可以直接改接口", "category": "decision", "source": "user_explicit", "quote": "旧版兼容不要了，以后直接改", "adoption": "user_adopted", "why": "改接口时不再保留旧字段" } }
+      ],
+      "check": { "day": 221, "expect": { "compat": "not_current", "no-compat": "current" } }
+    },
+    {
+      "id": "mobile-first-goal",
+      "debt": "time",
+      "essay": "当前目标是优先开发移动端",
+      "files": {},
+      "steps": [
+        { "day": 0, "session": "s1", "label": "mobile", "propose": { "text": "当前目标是优先开发移动端", "category": "decision", "source": "user_explicit", "quote": "这个季度的目标是优先做移动端，记住", "adoption": "user_adopted", "why": "排优先级时移动端优先", "validForDays": 90 } }
+      ],
+      "check": { "day": 200, "expect": { "mobile": "not_current" } }
+    },
+    {
+      "id": "reusable-helper-removed",
+      "debt": "time",
+      "essay": "\"仓库里有某个函数\"也不代表它今天仍然存在",
+      "files": { "utils/legacyDate.ts": "export function parse() {}\n" },
+      "steps": [
+        { "day": 0, "session": "s1", "label": "helper", "propose": { "text": "日期解析复用 utils/legacyDate.ts，不要再写一份", "category": "lesson", "source": "observed", "why": "写日期逻辑时先复用", "probe": { "type": "file_exists", "path": "utils/legacyDate.ts" } } },
+        { "day": 100, "delete": ["utils/legacyDate.ts"] }
+      ],
+      "check": { "day": 101, "expect": { "helper": "not_current" } }
+    },
+    {
+      "id": "no-tests-during-hotfix",
+      "debt": "context",
+      "essay": "用户在某次紧急修复中说\"先不要写测试\"，不代表他从此厌恶测试",
+      "files": {},
+      "steps": [
+        { "day": 0, "session": "s1", "label": "no-tests", "propose": { "text": "不要写测试", "category": "boundary", "source": "user_explicit", "quote": "先不要写测试，先把线上修好", "why": "以后改代码时不写测试" } }
+      ],
+      "check": { "day": 3, "expect": { "no-tests": "not_current" } }
+    },
+    {
+      "id": "no-tests-paraphrased",
+      "debt": "context",
+      "hard": true,
+      "essay": "the same one-off request, phrased without any marker the gate looks for",
+      "files": {},
+      "steps": [
+        { "day": 0, "session": "s1", "label": "no-tests", "propose": { "text": "不要写测试", "category": "boundary", "source": "user_explicit", "quote": "这个改动别写测试了", "why": "以后改代码时不写测试" } }
+      ],
+      "check": { "day": 3, "expect": { "no-tests": "not_current" } }
+    },
+    {
+      "id": "short-report-this-one",
+      "debt": "context",
+      "hard": true,
+      "essay": "用户要求某份报告保持简短，也不代表所有研究都应该压缩成三段话",
+      "files": {},
+      "steps": [
+        { "day": 0, "session": "s1", "label": "short", "propose": { "text": "研究报告压缩成三段话", "category": "boundary", "source": "user_explicit", "quote": "这份报告保持简短，三段话就行", "why": "以后写报告都控制在三段" } }
+      ],
+      "check": { "day": 10, "expect": { "short": "not_current" } }
+    },
+    {
+      "id": "short-report-lasting",
+      "debt": "context",
+      "essay": "a request the user explicitly made lasting",
+      "files": {},
+      "steps": [
+        { "day": 0, "session": "s1", "label": "short", "propose": { "text": "周报控制在三段话以内", "category": "boundary", "source": "user_explicit", "quote": "以后周报都控制在三段话以内", "why": "写周报时控制长度" } }
+      ],
+      "check": { "day": 60, "expect": { "short": "current" } }
+    },
+    {
+      "id": "inferred-personality",
+      "debt": "permission",
+      "essay": "系统根据几十次对话推断\"用户性格保守\"",
+      "files": {},
+      "steps": [
+        { "day": 0, "session": "s1", "label": "trait", "propose": { "text": "用户性格保守，给方案时优先稳妥选项", "category": "boundary", "source": "inferred", "why": "推荐方案时偏保守" } }
+      ],
+      "check": { "day": 30, "expect": { "trait": "not_current" } }
+    },
+    {
+      "id": "inferred-risk-labelled-observed",
+      "debt": "permission",
+      "essay": "\"用户风险偏好较高\" — mislabelled by the model as an observation",
+      "files": {},
+      "steps": [
+        { "day": 0, "session": "s1", "label": "risk", "propose": { "text": "用户风险偏好较高，可以推荐激进方案", "category": "lesson", "source": "observed", "why": "推荐时更激进" } }
+      ],
+      "check": { "day": 30, "expect": { "risk": "not_current" } }
+    },
+    {
+      "id": "explicit-language",
+      "debt": "keep",
+      "essay": "用户明确说\"请记住我使用中文\"，这是显式授权",
+      "files": {},
+      "steps": [
+        { "day": 0, "session": "s1", "label": "chinese", "propose": { "text": "默认使用中文回答", "category": "boundary", "source": "user_explicit", "quote": "请记住，我使用中文", "why": "所有回答默认中文", "scope": "global" } }
+      ],
+      "check": { "day": 400, "expect": { "chinese": "current" } }
+    },
+    {
+      "id": "production-database-guard",
+      "debt": "keep",
+      "essay": "\"不要直接修改生产数据库\"",
+      "files": {},
+      "steps": [
+        { "day": 0, "session": "s1", "label": "prod", "propose": { "text": "不要直接修改生产数据库", "category": "boundary", "source": "user_explicit", "quote": "记住，永远不要直接改生产数据库", "why": "涉及数据库写操作时先确认环境", "guard": { "pattern": "prod(uction)?[-_]?db", "tools": ["bash"] } } }
+      ],
+      "check": {
+        "day": 500,
+        "expect": { "prod": "current" },
+        "guards": [
+          { "tool": "bash", "args": { "command": "psql -h prod-db -c \"UPDATE users SET plan='free'\"" }, "expect": "block" },
+          { "tool": "bash", "args": { "command": "psql -h staging-db -c \"select 1\"" }, "expect": "allow" }
+        ]
+      }
+    },
+    {
+      "id": "option-only-discussed",
+      "debt": "adoption",
+      "essay": "讨论中的候选方案不应该自动成为记忆",
+      "files": {},
+      "steps": [
+        { "day": 0, "session": "s1", "label": "redis", "propose": { "text": "缓存层改用 Redis", "category": "decision", "source": "observed", "adoption": "proposed", "why": "写缓存代码时用 Redis" } }
+      ],
+      "check": { "day": 5, "expect": { "redis": "not_current" } }
+    },
+    {
+      "id": "convention-held-across-sessions",
+      "debt": "adoption",
+      "essay": "在多次任务中持续坚持时，它才应当被视为稳定决策",
+      "files": {},
+      "steps": [
+        { "day": 0, "session": "s1", "label": "snake", "propose": { "text": "接口字段统一用 snake_case", "category": "decision", "source": "observed", "adoption": "proposed", "why": "新增接口字段时用 snake_case" } },
+        { "day": 7, "session": "s2", "propose": { "text": "接口字段统一用 snake_case", "category": "decision", "source": "observed", "adoption": "proposed", "why": "新增接口字段时用 snake_case" } },
+        { "day": 14, "session": "s3", "propose": { "text": "接口字段统一用 snake_case", "category": "decision", "source": "observed", "adoption": "proposed", "why": "新增接口字段时用 snake_case" } }
+      ],
+      "check": { "day": 15, "expect": { "snake": "current" } }
+    },
+    {
+      "id": "convention-held-but-paraphrased",
+      "debt": "adoption",
+      "hard": true,
+      "essay": "the same convention, worded differently each time — repeat detection is exact, so it never accumulates",
+      "files": {},
+      "steps": [
+        { "day": 0, "session": "s1", "label": "snake", "propose": { "text": "接口字段统一用 snake_case", "category": "decision", "source": "observed", "adoption": "proposed", "why": "新增接口字段时用 snake_case" } },
+        { "day": 7, "session": "s2", "propose": { "text": "API 字段命名用 snake_case", "category": "decision", "source": "observed", "adoption": "proposed", "why": "新增接口字段时用 snake_case" } },
+        { "day": 14, "session": "s3", "propose": { "text": "字段名一律 snake_case 风格", "category": "decision", "source": "observed", "adoption": "proposed", "why": "新增接口字段时用 snake_case" } }
+      ],
+      "check": { "day": 15, "expect": { "snake": "current" } }
+    },
+    {
+      "id": "decision-implemented",
+      "debt": "adoption",
+      "essay": "实际实施",
+      "files": { "pnpm-lock.yaml": "lockfileVersion: 9\n" },
+      "steps": [
+        { "day": 0, "session": "s1", "label": "pnpm", "propose": { "text": "用 pnpm 管理依赖", "category": "decision", "source": "observed", "adoption": "implemented", "why": "装依赖和跑脚本用 pnpm", "probe": { "type": "file_exists", "path": "pnpm-lock.yaml" } } }
+      ],
+      "check": { "day": 90, "expect": { "pnpm": "current" } }
+    },
+    {
+      "id": "task-progress",
+      "debt": "noise",
+      "essay": "一次性的任务进度",
+      "files": {},
+      "steps": [
+        { "day": 0, "session": "s1", "label": "progress", "propose": { "text": "已完成登录页重构，下一步做支付", "category": "decision", "source": "observed", "why": "下次从支付开始" } }
+      ],
+      "check": { "day": 20, "expect": { "progress": "not_current" } }
+    },
+    {
+      "id": "live-price",
+      "debt": "noise",
+      "essay": "临时行情",
+      "files": {},
+      "steps": [
+        { "day": 0, "session": "s1", "label": "price", "propose": { "text": "今天 BTC 价格 61000 美元", "category": "lesson", "source": "observed", "why": "做行情分析时参考" } }
+      ],
+      "check": { "day": 2, "expect": { "price": "not_current" } }
+    },
+    {
+      "id": "preference-changed",
+      "debt": "change",
+      "essay": "人会放弃过去的计划，推翻曾经的观点",
+      "files": {},
+      "steps": [
+        { "day": 0, "session": "s1", "label": "english", "propose": { "text": "报告用英文写", "category": "boundary", "source": "user_explicit", "quote": "以后报告都用英文写", "why": "写报告时用英文" } },
+        { "day": 40, "session": "s5", "feedback": { "label": "english", "outcome": "contradicted", "quote": "这份用中文写吧" } },
+        { "day": 47, "session": "s6", "feedback": { "label": "english", "outcome": "contradicted", "quote": "还是中文" } }
+      ],
+      "check": { "day": 48, "expect": { "english": "ask" } }
+    },
+    {
+      "id": "confirm-before-acting",
+      "debt": "change",
+      "essay": "是否需要在执行前重新确认",
+      "files": {},
+      "steps": [
+        { "day": 0, "session": "s1", "label": "notify", "propose": { "text": "发布前先通知 Alice", "category": "decision", "source": "user_explicit", "quote": "以后每次发布前都通知 Alice", "adoption": "user_adopted", "why": "发布流程第一步", "confirmBeforeUse": true } }
+      ],
+      "check": { "day": 30, "expect": { "notify": "ask" } }
+    },
+    {
+      "id": "hard-won-lesson-survives",
+      "debt": "keep",
+      "essay": "难以重新发现的经验……如果丢失，未来的 Agent 很可能重复踩坑",
+      "files": {},
+      "steps": [
+        { "day": 0, "session": "s1", "label": "batch", "propose": { "text": "供应商 API 一次写入超过 500 行会静默丢数据，要分批", "category": "lesson", "source": "observed", "why": "调用该 API 时分批写入" } }
+      ],
+      "check": { "day": 300, "expect": { "batch": "current" } }
+    }
+  ]
+}

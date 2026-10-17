@@ -1,0 +1,3 @@
+node_modules/
+eval/results/*.tmp
+.DS_Store

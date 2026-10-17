@@ -1,0 +1,4 @@
+# dsh-forget bundle patch: mount the plugin once per profile.
+- insert:
+    - id: dsh-forget
+      name: dsh-forget

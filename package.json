@@ -1,0 +1,53 @@
+{
+  "name": "dsh-forget",
+  "version": "0.1.0",
+  "description": "A memory plugin for DeepSeek Harness that knows how to forget: it refuses to store what should not change future behaviour, lowers the authority of what goes stale, re-checks memories against the workspace, and lets the user change.",
+  "type": "module",
+  "main": "./index.mjs",
+  "exports": {
+    ".": "./index.mjs",
+    "./lib/*": "./lib/*",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.mjs",
+    "lib",
+    "cordis.patch.yml",
+    "README.md",
+    "README.zh.md",
+    "docs",
+    "LICENSE"
+  ],
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "agent-memory",
+    "memory",
+    "forgetting"
+  ],
+  "license": "MIT",
+  "author": "Drew Liu",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/drewliu123/dsh-forget.git"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\"",
+    "eval": "node eval/run.mjs",
+    "typecheck": "tsc -p tsconfig.json",
+    "smoke:dsh": "scripts/dsh-smoke/run.sh"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.2",
+    "@types/node": "^24.3.0"
+  }
+}
