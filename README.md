@@ -97,29 +97,29 @@ Authority is `confidence × 0.5^(days since last verified / half-life) × 0.6^co
 
 ## Does it work?
 
-**Policy benchmark** (`npm run eval`, results in [`eval/results/latest.md`](eval/results/latest.md)). 24 scenarios taken from the essay's own examples, 26 labelled memories, real files on disk, simulated time, no model:
+**Policy benchmark** (`npm run eval`, results in [`eval/results/latest.md`](eval/results/latest.md)). 27 scenarios taken from the essay's own examples, 29 labelled memories, real files on disk, simulated time, no model:
 
 | | naive (store everything, inject as fact) | dsh-forget |
 |---|---|---|
-| Stale, one-off, unadopted or inferred memory presented as current guidance | 15 / 15 | **3 / 15** |
+| Stale, one-off, unadopted or inferred memory presented as current guidance | 17 / 17 | **2 / 17** |
 | Memory that should be confirmed first, presented as settled | 2 / 2 | **0 / 2** |
-| Memory that should still apply, lost (over-forgetting) | 0 / 9 | 1 / 9 |
+| Memory that should still apply, lost (over-forgetting) | 0 / 10 | 1 / 10 |
 | Boundary violations blocked at tool time | 0 / 1 | **1 / 1** |
-| **Memories presented correctly** | 9 / 26 | **22 / 26** |
+| **Memories presented correctly** | 10 / 29 | **26 / 29** |
 
-All four misses are the scenarios marked `hard` — written in advance as cases the heuristics should fail: a stale fact stored without a probe, a one-off request phrased without any marker ("这个改动别写测试了"), "this report" instead of "this time", and a convention repeated in different words. They stay in the suite.
+All three misses are the scenarios marked `hard` — written as cases the heuristics should fail: a one-off request with neither a time marker nor a demonstrative ("报告写短一点，三段就行"), a convention paraphrased with no shared tokens (snake_case vs 蛇形命名法）, and a concrete environment claim with no IP/host/path to flag and no probe. They stay in the suite. The previous four hard cases (deictic one-offs like "这个改动别写测试了" and "这份报告", a paraphrased convention, an unprobed IP) now pass and remain as regression scenarios.
 
 Read this for what it is: the scenarios and the plugin have the same author, the baseline is the warehouse the essay argues against (not any particular plugin), and the benchmark measures the memory policy, not how well a model proposes memories or uses the section.
 
 **In a real harness** (`npm run smoke:dsh`). Boots DeepSeek Harness 0.2.0-rc.2 in a throwaway `DSH_HOME` with a verification plugin and checks, through the harness's own services and a real agent: the three tools are in the tool registry; `memory_propose` runs through the execution pipeline and verifies against the workspace; the section appears in a real system-prompt assembly; a guard is denied by the real `tools/pre-execute` waterfall while a harmless call passes; `/forget` is in the command registry and lists the memory. No model is called.
 
-**Unit tests** (`npm test`): 44 tests across the gate, authority, probes (including symlink escape), tiers, feedback, the six user controls, the store, and the DSH adapter.
+**Unit tests** (`npm test`): 49 tests across the gate, authority, probes (including symlink escape), tiers, feedback, the six user controls, the store, and the DSH adapter.
 
 ## Limitations
 
-- The write gate is rule-based (Chinese and English). It catches the common phrasings and misses paraphrases — see the hard cases above.
-- Repeats are recognised by exact normalised text, so the same decision in different words does not accumulate sessions.
-- Only memories with a probe can be checked against reality. Probes are read-only file checks; they never run commands.
+- The write gate is rule-based (Chinese and English). It catches common phrasings, including demonstratives pointing at one artefact ("这份报告…"), and misses paraphrases with no marker at all — see the hard cases above.
+- Repeats are recognised by exact normalised text or token similarity (latin words + CJK bigrams, guarded against opposite values and flipped negation). A paraphrase sharing no tokens with the original still does not accumulate sessions.
+- Only memories with a probe can be checked against reality. Probes are read-only file checks; they never run commands. An observed concrete claim (IP, host, file path) without a probe is stored confirm-first instead of as settled guidance.
 - The plugin depends on the model calling `memory_propose` and `memory_feedback` well. That has not been evaluated end to end with a model.
 - `/forget fresh` lasts for the life of the process.
 - DeepSeek Harness is a developer preview; tested against 0.2.0-rc.2.

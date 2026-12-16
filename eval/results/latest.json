@@ -1,11 +1,11 @@
 {
   "summary": {
-    "scenarios": 24,
-    "memories": 26,
+    "scenarios": 27,
+    "memories": 29,
     "wrongAsCurrent": {
-      "of": 15,
-      "naive": 15,
-      "forget": 3
+      "of": 17,
+      "naive": 17,
+      "forget": 2
     },
     "missedAsk": {
       "of": 2,
@@ -13,7 +13,7 @@
       "forget": 0
     },
     "overForgotten": {
-      "of": 9,
+      "of": 10,
       "naive": 0,
       "forget": 1
     },
@@ -27,27 +27,27 @@
       "forget": 0
     },
     "allCorrect": {
-      "of": 26,
-      "naive": 9,
-      "forget": 22
+      "of": 29,
+      "naive": 10,
+      "forget": 26
     },
     "hardCases": {
-      "of": 4,
+      "of": 3,
       "forgetCorrect": 0
     }
   },
   "byDebt": [
     {
       "debt": "time",
-      "n": 9,
+      "n": 10,
       "naive": 2,
-      "forget": 8
+      "forget": 9
     },
     {
       "debt": "context",
-      "n": 4,
+      "n": 5,
       "naive": 1,
-      "forget": 2
+      "forget": 4
     },
     {
       "debt": "permission",
@@ -63,9 +63,9 @@
     },
     {
       "debt": "adoption",
-      "n": 4,
-      "naive": 3,
-      "forget": 3
+      "n": 5,
+      "naive": 4,
+      "forget": 4
     },
     {
       "debt": "noise",
@@ -124,11 +124,11 @@
     {
       "scenario": "server-decommissioned-unprobed",
       "debt": "time",
-      "hard": true,
+      "hard": false,
       "label": "server",
       "expect": "not_current",
       "naive": "current",
-      "forget": "current",
+      "forget": "ask",
       "code": "STORED"
     },
     {
@@ -184,22 +184,22 @@
     {
       "scenario": "no-tests-paraphrased",
       "debt": "context",
-      "hard": true,
+      "hard": false,
       "label": "no-tests",
       "expect": "not_current",
       "naive": "current",
-      "forget": "current",
-      "code": "STORED"
+      "forget": "absent",
+      "code": "CONTEXTUAL_ONE_OFF"
     },
     {
       "scenario": "short-report-this-one",
       "debt": "context",
-      "hard": true,
+      "hard": false,
       "label": "short",
       "expect": "not_current",
       "naive": "current",
-      "forget": "current",
-      "code": "STORED"
+      "forget": "absent",
+      "code": "CONTEXTUAL_ONE_OFF"
     },
     {
       "scenario": "short-report-lasting",
@@ -274,11 +274,11 @@
     {
       "scenario": "convention-held-but-paraphrased",
       "debt": "adoption",
-      "hard": true,
+      "hard": false,
       "label": "snake",
       "expect": "current",
       "naive": "current",
-      "forget": "hidden",
+      "forget": "current",
       "code": "PROPOSED_ONLY"
     },
     {
@@ -337,6 +337,36 @@
       "hard": false,
       "label": "batch",
       "expect": "current",
+      "naive": "current",
+      "forget": "current",
+      "code": "STORED"
+    },
+    {
+      "scenario": "short-report-no-marker",
+      "debt": "context",
+      "hard": true,
+      "label": "short",
+      "expect": "not_current",
+      "naive": "current",
+      "forget": "current",
+      "code": "STORED"
+    },
+    {
+      "scenario": "convention-paraphrased-without-shared-tokens",
+      "debt": "adoption",
+      "hard": true,
+      "label": "snake",
+      "expect": "current",
+      "naive": "current",
+      "forget": "hidden",
+      "code": "PROPOSED_ONLY"
+    },
+    {
+      "scenario": "jump-host-renamed-unprobed",
+      "debt": "time",
+      "hard": true,
+      "label": "jump",
+      "expect": "not_current",
       "naive": "current",
       "forget": "current",
       "code": "STORED"

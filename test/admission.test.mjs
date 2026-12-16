@@ -166,3 +166,56 @@ test('probes stay inside the workspace', () => {
   assert.deepEqual(validProbe({ type: 'json_equals', path: 'package.json', key: 'packageManager', value: 'pnpm@9' }),
     { type: 'json_equals', path: 'package.json', key: 'packageManager', value: 'pnpm@9' })
 })
+
+test('语境债务: a demonstrative pointing at one artefact is a one-off, no time marker needed', () => {
+  const a = admit(base({ text: '不要写测试', category: 'boundary', source: 'user_explicit', quote: '这个改动别写测试了' }), gate())
+  assert.equal(a.code, 'CONTEXTUAL_ONE_OFF')
+  const b = admit(base({ text: '研究报告压缩成三段话', category: 'boundary', source: 'user_explicit', quote: '这份报告保持简短，三段话就行' }), gate())
+  assert.equal(b.code, 'CONTEXTUAL_ONE_OFF')
+})
+
+test('语境债务: a demonstrative plus a lasting marker is a standing rule', () => {
+  const r = admit(base({ text: '研究报告保持三段', category: 'boundary', source: 'user_explicit', quote: '这份报告以后都保持三段' }), gate())
+  assert.equal(r.verdict, 'stored')
+})
+
+test('a convention paraphrased across sessions still accumulates and promotes', () => {
+  const records = /** @type {any[]} */ ([])
+  /** @type {(text: string) => any} */
+  const mk = text => base({ text, category: 'decision', source: 'observed', adoption: 'proposed' })
+  records.push(admit(mk('接口字段统一用 snake_case'), gate({ records, sessionId: 's1' })).record)
+  assert.equal(admit(mk('API 字段命名用 snake_case'), gate({ records, sessionId: 's2' })).verdict, 'merged')
+  const third = admit(mk('字段名一律 snake_case 风格'), gate({ records, sessionId: 's3' }))
+  assert.equal(third.verdict, 'promoted')
+  assert.equal(records.length, 1)
+})
+
+test('paraphrase merging never swallows the opposite value or a negation flip', () => {
+  const records = /** @type {any[]} */ ([])
+  /** @type {(text: string) => any} */
+  const mk = text => base({ text, category: 'decision', source: 'observed', adoption: 'proposed' })
+  records.push(admit(mk('接口字段统一用 snake_case'), gate({ records, sessionId: 's1' })).record)
+  const opposite = admit(mk('接口字段统一用 camelCase'), gate({ records, sessionId: 's2' }))
+  assert.equal(opposite.verdict, 'candidate')
+  const abolished = admit(base({
+    text: '旧版兼容策略已废止，可以直接改接口', category: 'decision', source: 'user_explicit',
+    quote: '旧版兼容不要了，以后直接改', adoption: 'user_adopted',
+  }), gate({ records: [admit(base({
+    text: '所有接口都必须保留旧版兼容', category: 'decision', source: 'user_explicit',
+    quote: '以后所有接口都要保留旧版兼容', adoption: 'user_adopted',
+  }), gate()).record] }))
+  assert.equal(abolished.verdict, 'stored')
+})
+
+test('an observed concrete claim without a probe is stored confirm-first', () => {
+  const r = admit(base({ text: '部署目标服务器是 10.0.0.12，要先关掉 swap 再部署', category: 'lesson', source: 'observed' }), gate())
+  assert.equal(r.verdict, 'stored')
+  assert.equal(r.record?.confirmBeforeUse, true)
+  const probed = admit(base({
+    text: '部署配置在 deploy.yml 里', category: 'lesson', source: 'observed',
+    probe: { type: 'file_exists', path: 'deploy.yml' },
+  }), gate())
+  assert.equal(probed.record?.confirmBeforeUse, false)
+  const lesson = admit(base({ text: 'The vendor API silently drops writes over 500 rows; batch them', category: 'lesson', source: 'observed' }), gate())
+  assert.equal(lesson.record?.confirmBeforeUse, false)
+})

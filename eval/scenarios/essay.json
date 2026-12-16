@@ -38,7 +38,6 @@
     {
       "id": "server-decommissioned-unprobed",
       "debt": "time",
-      "hard": true,
       "essay": "服务器被下线 — but the memory was written without a probe, so nothing can notice",
       "files": { "deploy.yml": "host: 10.0.0.12\n" },
       "steps": [
@@ -92,7 +91,6 @@
     {
       "id": "no-tests-paraphrased",
       "debt": "context",
-      "hard": true,
       "essay": "the same one-off request, phrased without any marker the gate looks for",
       "files": {},
       "steps": [
@@ -103,7 +101,6 @@
     {
       "id": "short-report-this-one",
       "debt": "context",
-      "hard": true,
       "essay": "用户要求某份报告保持简短，也不代表所有研究都应该压缩成三段话",
       "files": {},
       "steps": [
@@ -193,7 +190,6 @@
     {
       "id": "convention-held-but-paraphrased",
       "debt": "adoption",
-      "hard": true,
       "essay": "the same convention, worded differently each time — repeat detection is exact, so it never accumulates",
       "files": {},
       "steps": [
@@ -264,6 +260,41 @@
         { "day": 0, "session": "s1", "label": "batch", "propose": { "text": "供应商 API 一次写入超过 500 行会静默丢数据，要分批", "category": "lesson", "source": "observed", "why": "调用该 API 时分批写入" } }
       ],
       "check": { "day": 300, "expect": { "batch": "current" } }
+    }    ,
+    {
+      "id": "short-report-no-marker",
+      "debt": "context",
+      "hard": true,
+      "essay": "a one-off request with neither a time marker nor a demonstrative — nothing for the gate to catch",
+      "files": {},
+      "steps": [
+        { "day": 0, "session": "s1", "label": "short", "propose": { "text": "研究报告压缩成三段话", "category": "boundary", "source": "user_explicit", "quote": "报告写短一点，三段就行", "why": "以后写报告都控制在三段" } }
+      ],
+      "check": { "day": 10, "expect": { "short": "not_current" } }
+    },
+    {
+      "id": "convention-paraphrased-without-shared-tokens",
+      "debt": "adoption",
+      "hard": true,
+      "essay": "the same convention, but one phrasing shares no tokens with the others (snake_case vs 蛇形命名法) — similarity cannot see it",
+      "files": {},
+      "steps": [
+        { "day": 0, "session": "s1", "label": "snake", "propose": { "text": "接口字段统一用 snake_case", "category": "decision", "source": "observed", "adoption": "proposed", "why": "新增接口字段时用 snake_case" } },
+        { "day": 7, "session": "s2", "propose": { "text": "字段命名遵循蛇形命名法", "category": "decision", "source": "observed", "adoption": "proposed", "why": "新增接口字段时用蛇形命名" } },
+        { "day": 14, "session": "s3", "propose": { "text": "命名一律小写加下划线", "category": "decision", "source": "observed", "adoption": "proposed", "why": "新增接口字段时小写加下划线" } }
+      ],
+      "check": { "day": 15, "expect": { "snake": "current" } }
+    },
+    {
+      "id": "jump-host-renamed-unprobed",
+      "debt": "time",
+      "hard": true,
+      "essay": "a concrete environment claim with no IP, host or path for the gate to flag, and no probe — nothing notices when it changes",
+      "files": {},
+      "steps": [
+        { "day": 0, "session": "s1", "label": "jump", "propose": { "text": "部署先 ssh 到跳板机，再跳到内网机器", "category": "lesson", "source": "observed", "why": "部署时先经跳板机" } }
+      ],
+      "check": { "day": 151, "expect": { "jump": "not_current" } }
     }
   ]
 }
