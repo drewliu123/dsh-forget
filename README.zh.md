@@ -32,12 +32,13 @@ dsh-forget 把文章[《Agent 真正缺少的或许不是记忆，而是遗忘�
 ## 安装
 
 ```sh
+dsh plugin --profile web add npm:dsh-forget
 dsh plugin --profile web add ./dsh-forget
 # 或者从 GitHub 安装（纯 ESM，无需构建）
 dsh plugin --profile web add github:drewliu123/dsh-forget
 ```
 
-记忆保存在 `$DSH_HOME/dsh-forget/memory.json`：一个可以直接打开阅读的 JSON 文件，权限 `0600`。中文界面在 profile 的 `cordis.patch.yml` 里设 `config: { language: zh }`。
+记忆保存在 `$DSH_HOME/dsh-forget/memory.json`：一个可以直接打开阅读的 JSON 文件，权限 `0600`，仅属主可读写。插件是纯 ESM 包，无构建步骤、无 postinstall 脚本；不发起任何网络请求，数据不出本机。已在 DeepSeek Harness **0.2.0-rc.2**（开发者预览版）上验证。中文界面在 profile 的 `cordis.patch.yml` 里设 `config: { language: zh }`。
 
 ## 效果
 
@@ -66,6 +67,12 @@ dsh plugin --profile web add github:drewliu123/dsh-forget
 - 只有带探针的记忆能对照现实核验；探针只读文件，不执行任何命令。观察到的具体事实（IP、域名、文件路径）若没带探针，会以「先确认」层级存储，而不是当作定论。
 - 效果依赖模型正确调用 `memory_propose` 和 `memory_feedback`，这一点尚未用真实模型做端到端评测。
 - DeepSeek Harness 仍是开发者预览版，本插件在 0.2.0-rc.2 上验证。
+
+**已知局限（有意保留）：**
+
+- **难点用例。** 三个场景被写成启发式应当失败的用例：既无时间标记也无指示词的一次性请求、零共享词的换说法约定、无 IP/域名/路径且无探针的具体环境声明。它们留在评测套件里作为诚实的边界。
+- **换说法。** 重复识别用规范化原文精确匹配，或词元相似度；与原文零共享词的换说法仍无法累积会话数。
+- **依赖模型的写入门槛。** 插件依赖模型正确调用 `memory_propose` 和 `memory_feedback`，这一点尚未用真实模型做端到端评测。
 
 ## 许可
 

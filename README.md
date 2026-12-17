@@ -52,6 +52,9 @@ Memories are leads, not facts. When a memory and the current workspace disagree,
 ## Install
 
 ```sh
+# from npm (published to the public registry)
+dsh plugin --profile web add npm:dsh-forget
+
 # from a checkout
 dsh plugin --profile web add ./dsh-forget
 
@@ -59,7 +62,7 @@ dsh plugin --profile web add ./dsh-forget
 dsh plugin --profile web add github:drewliu123/dsh-forget
 ```
 
-Then `dsh --profile web`. Memories are stored in `$DSH_HOME/dsh-forget/memory.json` (default `~/.dsh/…`): one readable JSON file, mode `0600`.
+Then `dsh --profile web`. Memories are stored in `$DSH_HOME/dsh-forget/memory.json` (default `~/.dsh/…`): one readable JSON file, mode `0600`, private to the owner. The plugin is a plain ESM package with no build step and no postinstall script; it never leaves the machine and never calls a network endpoint. Tested against DeepSeek Harness **0.2.0-rc.2** (a developer preview).
 
 ## Tools and commands
 
@@ -123,6 +126,12 @@ Read this for what it is: the scenarios and the plugin have the same author, the
 - The plugin depends on the model calling `memory_propose` and `memory_feedback` well. That has not been evaluated end to end with a model.
 - `/forget fresh` lasts for the life of the process.
 - DeepSeek Harness is a developer preview; tested against 0.2.0-rc.2.
+
+**Known limits (kept intentionally):**
+
+- **Hard cases.** Three scenarios are written as cases the heuristics are expected to fail: a one-off request with no time marker and no demonstrative, a convention paraphrased with no shared tokens, and a concrete environment claim with no IP/host/path and no probe. They stay in the suite as honest boundaries.
+- **Paraphrase.** Repeats are recognised by exact normalised text or token similarity; a paraphrase sharing no tokens with the original still does not accumulate sessions.
+- **Model-dependent write gate.** The plugin depends on the model calling `memory_propose` and `memory_feedback` well; that has not been evaluated end to end with a model.
 
 ## Development
 

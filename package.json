@@ -1,6 +1,6 @@
 {
   "name": "dsh-forget",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A memory plugin for DeepSeek Harness that knows how to forget: it refuses to store what should not change future behaviour, lowers the authority of what goes stale, re-checks memories against the workspace, and lets the user change.",
   "type": "module",
   "main": "./index.mjs",
@@ -16,6 +16,7 @@
     "cordis.patch.yml",
     "README.md",
     "README.zh.md",
+    "CHANGELOG.md",
     "docs",
     "LICENSE"
   ],
