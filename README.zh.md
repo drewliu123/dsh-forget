@@ -32,9 +32,7 @@ dsh-forget 把文章[《Agent 真正缺少的或许不是记忆，而是遗忘�
 ## 安装
 
 ```sh
-dsh plugin --profile web add npm:dsh-forget
-dsh plugin --profile web add ./dsh-forget
-# 或者从 GitHub 安装（纯 ESM，无需构建）
+# 从 GitHub 安装（纯 ESM，无需构建）
 dsh plugin --profile web add github:drewliu123/dsh-forget
 ```
 

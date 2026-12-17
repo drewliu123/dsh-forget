@@ -52,12 +52,6 @@ Memories are leads, not facts. When a memory and the current workspace disagree,
 ## Install
 
 ```sh
-# from npm (published to the public registry)
-dsh plugin --profile web add npm:dsh-forget
-
-# from a checkout
-dsh plugin --profile web add ./dsh-forget
-
 # from GitHub (plain ESM, no build step, no allowBuilds needed)
 dsh plugin --profile web add github:drewliu123/dsh-forget
 ```
